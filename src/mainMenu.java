@@ -84,6 +84,7 @@ public class mainMenu extends javax.swing.JFrame {
         jLabel3.setText("Explore 8 different ethical scenarios.3");
 
         jButton1.setText("Start");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setText("jButton2");
 
@@ -124,6 +125,12 @@ public class mainMenu extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        new Scenario1().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
