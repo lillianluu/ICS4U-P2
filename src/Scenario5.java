@@ -55,6 +55,7 @@ public class Scenario5 extends javax.swing.JFrame {
         jLabel5.setText("The scam team uses AI to create fake audio recordings of people, then uses them to defraud relatives by pretending there is a family emergency.");
 
         jButton1.setText("Submit");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jRadioButton2.setText("Ethical");
         jRadioButton2.addActionListener(this::jRadioButton2ActionPerformed);
@@ -128,6 +129,12 @@ public class Scenario5 extends javax.swing.JFrame {
     private void jRadioButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jRadioButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        new Scenario6().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
