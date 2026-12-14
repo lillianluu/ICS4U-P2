@@ -39,17 +39,18 @@ public class Scenario7 extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("jLabel1");
+        jLabel1.setText("Scenario #7");
 
-        jLabel2.setText("jLabel2");
+        jLabel2.setText("Category: ");
 
-        jLabel3.setText("jLabel3");
+        jLabel3.setText("Students say misinformation abounds online ");
 
         jLabel4.setText("Misinformation Case ");
 
-        jLabel5.setText("jLabel5");
+        jLabel5.setText("Spread out misinformation that created by AI text generator Description: As younger people we're so used to using social media, things like Instagram and Snapchat and TikTok, and it's so easy to spread misinformation on those apps");
 
         jButton1.setText("jButton1");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jTextField1.setText("jTextField1");
 
@@ -82,7 +83,7 @@ public class Scenario7 extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(49, 49, 49)
                         .addComponent(jLabel5)))
-                .addContainerGap(102, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addComponent(jRadioButton1)
@@ -116,6 +117,12 @@ public class Scenario7 extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        new Scenario8().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
