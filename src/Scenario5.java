@@ -28,6 +28,7 @@ public class Scenario5 extends javax.swing.JFrame {
     private void initComponents() {
 
         jRadioButton1 = new javax.swing.JRadioButton();
+        buttonGroup1 = new javax.swing.ButtonGroup();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -63,10 +64,12 @@ public class Scenario5 extends javax.swing.JFrame {
         jButton1.addActionListener(this::jButton1ActionPerformed);
         getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 310, -1, -1));
 
+        buttonGroup1.add(jRadioButton2);
         jRadioButton2.setText("Ethical");
         jRadioButton2.addActionListener(this::jRadioButton2ActionPerformed);
         getContentPane().add(jRadioButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 170, -1, -1));
 
+        buttonGroup1.add(jRadioButton3);
         jRadioButton3.setText("Unethical");
         getContentPane().add(jRadioButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 170, -1, -1));
 
@@ -86,6 +89,11 @@ public class Scenario5 extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+    if (jRadioButton2.isSelected()) {
+        mainMenu.cases[4].verdict.setStudentVerdict("Ethical");
+    } else if (jRadioButton3.isSelected()) {
+        mainMenu.cases[4].verdict.setStudentVerdict("Unethical");
+    }
         mainMenu.cases[4].verdict.setReason(jTextField1.getText());
         new Scenario6().setVisible(true);
         this.dispose();
@@ -121,6 +129,7 @@ public class Scenario5 extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

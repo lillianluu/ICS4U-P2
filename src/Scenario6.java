@@ -27,6 +27,7 @@ public class Scenario6 extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -50,8 +51,10 @@ public class Scenario6 extends javax.swing.JFrame {
         jButton1.setText("jButton1");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
+        buttonGroup1.add(jRadioButton1);
         jRadioButton1.setText("Ethical");
 
+        buttonGroup1.add(jRadioButton2);
         jRadioButton2.setText("Unethical");
 
         jTextField2.setText("jTextField3");
@@ -118,6 +121,11 @@ public class Scenario6 extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+    if (jRadioButton1.isSelected()) {
+        mainMenu.cases[5].verdict.setStudentVerdict("Ethical");
+    } else if (jRadioButton2.isSelected()) {
+        mainMenu.cases[5].verdict.setStudentVerdict("Unethical");
+    }
         mainMenu.cases[5].verdict.setReason(jTextField2.getText());
         new Scenario7().setVisible(true);
         this.dispose();
@@ -149,6 +157,7 @@ public class Scenario6 extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
