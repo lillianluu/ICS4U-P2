@@ -109,6 +109,11 @@ public class Scenario3 extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+    if (jRadioButton1.isSelected()) {
+        mainMenu.cases[2].verdict.setStudentVerdict("Ethical");
+    } else if (jRadioButton2.isSelected()) {
+        mainMenu.cases[2].verdict.setStudentVerdict("Unethical");
+    }        
         mainMenu.cases[2].verdict.setReason(jTextArea1.getText());
         new Scenario4().setVisible(true);
         this.dispose();
