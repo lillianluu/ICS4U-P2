@@ -47,9 +47,9 @@ public class Scenario8 extends javax.swing.JFrame {
 
         jLabel2.setText("Category: ");
 
-        jRadioButton1.setText("jRadioButton1");
+        jRadioButton1.setText("Ethical");
 
-        jRadioButton2.setText("jRadioButton2");
+        jRadioButton2.setText("Unethical");
 
         jButton1.setText("jButton1");
         jButton1.addActionListener(this::jButton1ActionPerformed);
@@ -60,7 +60,7 @@ public class Scenario8 extends javax.swing.JFrame {
 
         jLabel5.setText("Many AI systems have been trained on TV and film writers’ work. Not just on The Godfather and Alf, but on more than 53,000 other movies and 85,000 other TV episodes.");
 
-        jTextField1.setText("jTextField1");
+        jTextField1.setText("Submit");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -128,6 +128,7 @@ public class Scenario8 extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        mainMenu.cases[7].verdict.setReason(jTextField1.getText());
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
