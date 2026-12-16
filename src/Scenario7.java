@@ -16,6 +16,9 @@ public class Scenario7 extends javax.swing.JFrame {
      */
     public Scenario7() {
         initComponents();
+        jLabel3.setText(mainMenu.cases[6].getCaseTitle());
+        jLabel4.setText(mainMenu.cases[6].getCategory());
+        jTextArea1.setText(mainMenu.cases[6].getCaseDescription());
     }
 
     /**
