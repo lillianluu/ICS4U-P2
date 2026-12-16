@@ -1,0 +1,39 @@
+Category: Privacy Case
+Title: The Always-On Microphone
+Type: audio recordings
+Description: A smart speaker company recorded household conversations even when the device was not activated. Employees reviewed the recordings.
+
+Category: Algorithm Case
+Title: The Biased Hiring Bot
+Type: gender bias
+Description: A tech company's AI screening tool ranked male applicants higher than equally qualified female applicants.
+
+Category: Misinformation Case
+Title: The Deepfake Politician
+Type: deepfake video
+Description: A deepfake video of a candidate saying things they never said spread widely online during an election before being identified as fake.
+
+Category: Intellectual Property Case
+Title: AI Trained on Artist Work
+Type: AI-generated art
+Description: An AI image generator was trained on millions of artworks scraped without permission. Artists receive no credit or payment.
+
+Category: Privacy Case
+Title: Scammers use AI to enhance their family emergency schemes
+Type: use AI to create videos and audio
+Description: The scam team uses AI to create fake audio recordings of people, then uses them to defraud relatives by pretending there is a family emergency.
+
+Category: Algorithm Case
+Title: The Biased machine learning algorithm
+Type: Race bias
+Description: The dermatologist-approved Fitzpatrick Skin Type classification system has a much higher error rate for women with darker skin tones than for men with lighter skin tones.
+
+Category: Misinformation Case
+Title: Students say misinformation abounds online
+Type: Spread out misinformation that created by AI text generator
+Description: As younger people we're so used to using social media, things like Instagram and Snapchat and TikTok, and it's so easy to spread misinformation on those apps.
+
+Category: Intellectual Property Case
+Title: AI Trained on film Works
+Type: AI-generated art
+Description: Many AI systems have been trained on TV and film writers’ work. Not just on The Godfather and Alf, but on more than 53,000 other movies and 85,000 other TV episodes.

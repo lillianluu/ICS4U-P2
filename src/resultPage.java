@@ -7,6 +7,9 @@
  *
  * @author huining.lu
  */
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
 public class resultPage extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(resultPage.class.getName());
@@ -50,6 +53,26 @@ public class resultPage extends javax.swing.JFrame {
             + "good right now. You think strong laws and ethical "
             + "standards are urgently needed.");
         }
+        saveVerdicts();
+    }
+    public void saveVerdicts() {
+        try {
+            FileWriter writer = new FileWriter("verdicts.txt");
+            PrintWriter output = new PrintWriter(writer);
+            
+            for (int i = 0; i < mainMenu.cases.length; i++) {
+                Verdict v = mainMenu.cases[i].verdict;
+                output.println("Case Title: " + mainMenu.cases[i].getCaseTitle());
+                output.println("Verdict: " + v.getStudentVerdict());
+                output.println("Reason: " + v.getReason());
+                output.println();
+            }
+
+            output.close();
+
+           } catch (IOException e) {
+               System.out.println(e);
+           }
     }
 
     /**
