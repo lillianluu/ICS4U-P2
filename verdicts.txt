@@ -1,0 +1,32 @@
+Case Title: The Always-On Microphone
+Verdict: Ethical
+Reason: I don't like it
+
+Case Title: The Biased Hiring Bot
+Verdict: Unethical
+Reason: I like it
+
+Case Title: The Deepfake Politician
+Verdict: Ethical
+Reason: queo4epld
+
+Case Title: AI Trained on Artist Work
+Verdict: Unethical
+Reason: sm.wkdod[3
+
+Case Title: Scammers use AI to enhance their family emergency schemes
+Verdict: Unethical
+Reason: swn,dj;wid
+
+Case Title: The Biased machine learning algorithm
+Verdict: Unethical
+Reason: jTextField3
+
+Case Title: Students say misinformation abounds online
+Verdict: Ethical
+Reason: jTextField1
+
+Case Title: AI Trained on film Works
+Verdict: Unethical
+Reason: Submit
+

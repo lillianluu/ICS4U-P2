@@ -7,6 +7,10 @@
  *
  * @author huining.lu
  */
+
+import java.io.File;
+import java.util.Scanner;
+import java.io.IOException;
 public class mainMenu extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(mainMenu.class.getName());
@@ -16,48 +20,38 @@ public class mainMenu extends javax.swing.JFrame {
      */
     public mainMenu() {
         initComponents();
-        cases[0] = new PrivacyCase(
-            "The Always-On Microphone",
-            "A smart speaker company recorded household conversations even when the device was not activated. Employees reviewed the recordings.",
-            "audio recordings"      
-        ); 
-        cases[1] = new AlgorithmCase(
-            "The Biased Hiring Bot",
-            "A tech company's AI screening tool ranked male applicants higher than equally qualified female applicants.",
-            "gender bias"
-        );
-        cases[2] = new MisinformationCase(
-            "Ai Trained on Artist Work ",
-            "An AI image generator was trained on millions of artworks scraped without permission. Artists receive no credit or payment.",
-            "Ai generated art"
-        );
-        cases[3] = new IntellectualPropertyCase(
-            "AI Trained on Artist Work",
-            "An AI image generator was trained on millions of artworks scraped without permission. Artists receive no credit or payment.",
-            "AI-generated art"        
-        );
-        cases[4] = new PrivacyCase(
-            "Scammers use AI to enhance their family emergency schemes",
-            "The scam team uses AI to create fake audio recordings of people, then uses them to defraud relatives by pretending there is a family emergency.",
-            "use AI to create videos and audio"
-        );
-        cases[5] = new AlgorithmCase(
-            "The Biased machine learning algorithm",
-            "The dermatologist-approved Fitzpatrick Skin Type classification system has a much higher error rate for women with darker skin tones than for men with lighter skin tones.",
-            "Race bias"
-        );
+            try {
+        Scanner fileInput = new Scanner(new File("cases.txt"));
 
-        cases[6] = new MisinformationCase(
-            "Students say misinformation abounds online",
-            "As younger people we're so used to using social media, things like Instagram and Snapchat and TikTok, and it's so easy to spread misinformation on those apps",
-            "Spread out misinformation that created by AI text generator"
-        );
+        for (int i = 0; i < cases.length; i++) {
 
-        cases[7] = new IntellectualPropertyCase(
-            "AI Trained on film Works",
-            "Many AI systems have been trained on TV and film writers' work. Not just on The Godfather and Alf, but on more than 53,000 other movies and 85,000 other TV episodes.",
-            "AI-generated art"
-        );        
+            String category = fileInput.nextLine().split(":", 2)[1].trim();
+            String title = fileInput.nextLine().split(":", 2)[1].trim();
+            String type = fileInput.nextLine().split(":", 2)[1].trim();
+            String description = fileInput.nextLine().split(":", 2)[1].trim();
+
+            if (category.equals("Privacy Case")) {
+                cases[i] = new PrivacyCase(title, description, type);
+
+            } else if (category.equals("Algorithm Case")) {
+                cases[i] = new AlgorithmCase(title, description, type);
+
+            } else if (category.equals("Misinformation Case")) {
+                cases[i] = new MisinformationCase(title, description, type);
+
+            } else if (category.equals("Intellectual Property Case")) {
+                cases[i] = new IntellectualPropertyCase(title, description, type);
+            }
+
+            if (fileInput.hasNextLine()) {
+                fileInput.nextLine();
+            }
+        }
+
+        fileInput.close();
+    } catch (IOException e) {
+        System.out.println(e);
+    }
     }
 
     /**
