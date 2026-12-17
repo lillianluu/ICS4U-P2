@@ -13,13 +13,26 @@ import java.io.IOException;
 public class mainMenu extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(mainMenu.class.getName());
-    // Create an array to store all eight ethics cases
-    public static EthicsCase[] cases = new EthicsCase[8];
+// Store the total number of ethics cases
+public static final int TOTAL_CASES = 8;
+
+// Create an array to store all ethics cases
+public static EthicsCase[] cases = new EthicsCase[TOTAL_CASES];
     /**
-     * Creates new form mainMenu and loads cases from the text file.
+     * Creates new form mainMenu 
      */
     public mainMenu() {
         initComponents();
+        //To use load cases method
+        loadCases();
+    }
+/**
+ * Reads the case information from cases.txt.
+ * Creates different types of EthicsCase objects based on
+ * their categories and stores them in the cases array.
+ */
+public static void loadCases() {
+    // Read cases from the text file
         try {
             // Open the text file for reading
             Scanner fileInput = new Scanner(new File("cases.txt"));
@@ -54,8 +67,7 @@ public class mainMenu extends javax.swing.JFrame {
             // Print the error if the file cannot be opened
             System.out.println(e);
         }
-    }
-
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

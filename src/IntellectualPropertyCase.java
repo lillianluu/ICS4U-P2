@@ -34,6 +34,7 @@ public class IntellectualPropertyCase extends EthicsCase {
      * Displays the message to the user
      * @return the String information
      */
+    @Override
     public String toString() {
        return super.toString() + "ipType: " + ipType;
     }
