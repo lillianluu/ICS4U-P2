@@ -64,7 +64,7 @@ public class Scenario5 extends javax.swing.JFrame {
         getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 30, -1, -1));
 
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
-        getContentPane().add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, 460, 100));
+        getContentPane().add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, 480, 100));
 
         jButton1.setText("Submit");
         jButton1.addActionListener(this::jButton1ActionPerformed);
@@ -84,7 +84,7 @@ public class Scenario5 extends javax.swing.JFrame {
         jTextArea1.setText("The scam team uses AI to create fake audio recordings of people, then uses\nthem to defraud relatives by pretending there is a family emergency.");
         jScrollPane1.setViewportView(jTextArea1);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 460, 90));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 480, 90));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
