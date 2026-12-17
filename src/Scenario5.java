@@ -16,8 +16,11 @@ public class Scenario5 extends javax.swing.JFrame {
      */
     public Scenario5() {
         initComponents();
+        // Display the title of the case
         jLabel3.setText(mainMenu.cases[4].getCaseTitle());
+        // Display the category of the case
         jLabel4.setText(mainMenu.cases[4].getCategory());
+        // Display the description of the case
         jTextArea1.setText(mainMenu.cases[4].getCaseDescription());
     }
 
@@ -92,13 +95,17 @@ public class Scenario5 extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-    if (jRadioButton2.isSelected()) {
-        mainMenu.cases[4].verdict.setStudentVerdict("Ethical");
-    } else if (jRadioButton3.isSelected()) {
-        mainMenu.cases[4].verdict.setStudentVerdict("Unethical");
-    }
+        // Save the student's selected verdict
+        if (jRadioButton2.isSelected()) {
+            mainMenu.cases[4].verdict.setStudentVerdict("Ethical");
+        } else if (jRadioButton3.isSelected()) {
+            mainMenu.cases[4].verdict.setStudentVerdict("Unethical");
+        }
+        // Save the reason entered by the student
         mainMenu.cases[4].verdict.setReason(jTextField1.getText());
+        // Open the next scenario
         new Scenario6().setVisible(true);
+        // Close the current window
         this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 

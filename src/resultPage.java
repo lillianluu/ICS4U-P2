@@ -18,10 +18,12 @@ public class resultPage extends javax.swing.JFrame {
      * Creates new form resultPage
      */
     public resultPage() {
+        // Initialize the GUI components
         initComponents();
+        // Initialize the counters for both types of verdicts
         int ethical = 0;
         int unethical = 0;
-
+        // Loop through all cases and count the student's verdicts
         for (int i = 0; i < mainMenu.cases.length; i++) {
             if ("Ethical".equals(mainMenu.cases[i].verdict.getStudentVerdict())) {
                 ethical++;
@@ -29,48 +31,66 @@ public class resultPage extends javax.swing.JFrame {
                 unethical++;
             }
         }
+        // Display the total number of ethical and unethical verdicts
         jLabel3.setText(String.valueOf(ethical));
         jLabel4.setText(String.valueOf(unethical));
-        
+        // Determine the student's profile based on unethical verdicts
         if (unethical <= 2) {
+            // 0-2 unethical verdicts
             jTextArea1.setText("Your profile: The Tech Optimist"
             + "You see technology as largely a force for good. "
             + "You tend to trust that companies and developers "
             + "have good intentions.");
         } else if (unethical <= 4) {
+            // 3-4 unethical verdicts
             jTextArea1.setText("Your profile: The Cautious Realist"
             + "You see both the benefits and dangers of technology. "
             + "You believe progress is good, but needs rules "
             + "and accountability.");
         } else if (unethical <= 6) {
+            // 5-6 unethical verdicts
             jTextArea1.setText("Your profile: The Critical Thinker"
             + "You are skeptical of how technology is being used. "
             + "You believe the tech industry needs serious reform "
             + "to protect people.");
         } else if (unethical <= 8) {
+            // 7-8 unethical verdicts
             jTextArea1.setText("Your profile: The Ethics Watchdog"
             + "You believe technology is causing more harm than "
             + "good right now. You think strong laws and ethical "
             + "standards are urgently needed.");
         }
+        // Save the student's results to a text file
         saveVerdicts();
     }
+     /**
+     * Saves each case title, the student's verdict and reason
+     * to verdicts.txt.
+     * Overwrites the previous results each time the method is called.
+     */   
     public void saveVerdicts() {
         try {
+            // Create a file to store the student's results
             FileWriter writer = new FileWriter("verdicts.txt");
             PrintWriter output = new PrintWriter(writer);
-            
+            // Loop through all cases
             for (int i = 0; i < mainMenu.cases.length; i++) {
+                
+                // Get the verdict object for the current case
                 Verdict v = mainMenu.cases[i].verdict;
+                
+                // Write the case title, verdict and reason to the file
                 output.println("Case Title: " + mainMenu.cases[i].getCaseTitle());
                 output.println("Verdict: " + v.getStudentVerdict());
                 output.println("Reason: " + v.getReason());
+                // Add a blank line between cases
                 output.println();
             }
-
+            // Close the file after writing all results
             output.close();
 
            } catch (IOException e) {
+               // Display the error message if the file cannot be opened
                System.out.println(e);
            }
     }
