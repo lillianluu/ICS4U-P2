@@ -2,56 +2,58 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
+// Import classes for reading files and handling errors
+import java.io.File;
+import java.util.Scanner;
+import java.io.IOException;
 /**
  *
  * @author huining.lu
  */
-
-import java.io.File;
-import java.util.Scanner;
-import java.io.IOException;
 public class mainMenu extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(mainMenu.class.getName());
+    // Create an array to store all eight ethics cases
     public static EthicsCase[] cases = new EthicsCase[8];
     /**
-     * Creates new form mainMenu
+     * Creates new form mainMenu and loads cases from the text file.
      */
     public mainMenu() {
         initComponents();
-            try {
-        Scanner fileInput = new Scanner(new File("cases.txt"));
+        try {
+            // Open the text file for reading
+            Scanner fileInput = new Scanner(new File("cases.txt"));
+            // Loop through all eight cases
+            for (int i = 0; i < cases.length; i++) {
+                // Read the information of each case
+                String category = fileInput.nextLine().split(":", 2)[1].trim();
+                String title = fileInput.nextLine().split(":", 2)[1].trim();
+                String type = fileInput.nextLine().split(":", 2)[1].trim();
+                String description = fileInput.nextLine().split(":", 2)[1].trim();
+                // Create a case object based on its category
+                if (category.equals("Privacy Case")) {
+                    cases[i] = new PrivacyCase(title, description, type);
 
-        for (int i = 0; i < cases.length; i++) {
+                } else if (category.equals("Algorithm Case")) {
+                    cases[i] = new AlgorithmCase(title, description, type);
 
-            String category = fileInput.nextLine().split(":", 2)[1].trim();
-            String title = fileInput.nextLine().split(":", 2)[1].trim();
-            String type = fileInput.nextLine().split(":", 2)[1].trim();
-            String description = fileInput.nextLine().split(":", 2)[1].trim();
+                } else if (category.equals("Misinformation Case")) {
+                    cases[i] = new MisinformationCase(title, description, type);
 
-            if (category.equals("Privacy Case")) {
-                cases[i] = new PrivacyCase(title, description, type);
-
-            } else if (category.equals("Algorithm Case")) {
-                cases[i] = new AlgorithmCase(title, description, type);
-
-            } else if (category.equals("Misinformation Case")) {
-                cases[i] = new MisinformationCase(title, description, type);
-
-            } else if (category.equals("Intellectual Property Case")) {
-                cases[i] = new IntellectualPropertyCase(title, description, type);
-            }
-
-            if (fileInput.hasNextLine()) {
+                } else if (category.equals("Intellectual Property Case")) {
+                    cases[i] = new IntellectualPropertyCase(title, description, type);
+                }
+                // Skip the blank line between cases
+                if (fileInput.hasNextLine()) {
                 fileInput.nextLine();
+                }
             }
+            // Close the file after reading all cases
+            fileInput.close();
+        } catch (IOException e) {
+            // Print the error if the file cannot be opened
+            System.out.println(e);
         }
-
-        fileInput.close();
-    } catch (IOException e) {
-        System.out.println(e);
-    }
     }
 
     /**
