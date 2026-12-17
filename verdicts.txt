@@ -1,32 +1,32 @@
 Case Title: The Always-On Microphone
-Verdict: null
-Reason: 
+Verdict: Ethical
+Reason: uu
 
 Case Title: The Biased Hiring Bot
-Verdict: null
+Verdict: Unethical
 Reason: 
 
 Case Title: The Deepfake Politician
-Verdict: null
+Verdict: Ethical
 Reason: 
 
 Case Title: AI Trained on Artist Work
-Verdict: null
+Verdict: Unethical
 Reason: 
 
 Case Title: Scammers use AI to enhance their family emergency schemes
-Verdict: null
+Verdict: Ethical
 Reason: 
 
 Case Title: The Biased machine learning algorithm
-Verdict: null
-Reason: jTextField3
+Verdict: Unethical
+Reason: 
 
 Case Title: Students say misinformation abounds online
-Verdict: null
-Reason: jTextField1
+Verdict: Unethical
+Reason: 
 
 Case Title: AI Trained on film Works
-Verdict: null
-Reason: Submit
+Verdict: Unethical
+Reason: 
 
