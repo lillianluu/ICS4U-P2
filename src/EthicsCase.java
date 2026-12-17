@@ -53,4 +53,13 @@ public class EthicsCase {
     public String toString() {
         return " Case Title: " + caseTitle + " Description: " + description + " Category: " + category;
     }
+    
+    /**
+    * Displays information about different types of ethics cases.
+    * @param c the EthicsCase or subclass object to display
+    */
+    public static void displayCase(EthicsCase c) {
+        // Call the corresponding toString() method and display the information
+        System.out.println(c.toString());
+    }
 }

@@ -25,6 +25,15 @@ public static EthicsCase[] cases = new EthicsCase[TOTAL_CASES];
         initComponents();
         //To use load cases method
         loadCases();
+        
+        // Loop through all ethics cases
+        for (int i = 0; i < cases.length; i++) {
+            // Check if the case object exists
+            if (cases[i] != null) {
+                // Use the polymorphic method to display each case's information
+                EthicsCase.displayCase(cases[i]);
+            }
+        }
     }
 /**
  * Reads the case information from cases.txt.
