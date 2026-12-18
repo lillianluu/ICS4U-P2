@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
+import javax.swing.Timer;
 /**
  *
  * @author huining.lu
@@ -10,7 +10,11 @@
 public class Scenario3 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Scenario3.class.getName());
+    // Store the remaining time in seconds
+    private int timeLeft = 60;
 
+    // Control the countdown timer
+    private Timer timer;
     /**
      * Creates new form Scenario3
      */
@@ -24,8 +28,47 @@ public class Scenario3 extends javax.swing.JFrame {
 
         // Display the description of the case
         jTextArea2.setText(mainMenu.cases[0].getCaseDescription());
+        
+        // Start the countdown for this scenario
+        startTimer();
     }
+    /**
+     * Starts the countdown for the current scenario.
+     * Updates the remaining time every second and
+     * automatically submits the answer when time runs out.
+     */
+    private void startTimer() {
 
+        // Create a timer that runs every second
+        timer = new Timer(1000, e -> {
+            // Decrease the remaining time by one second
+            timeLeft--;
+
+            // Display the remaining time on the label
+            lblTimer.setText("Time Left: " + timeLeft + "s");
+
+            // Change the text color to red when 10 seconds are left
+            if (timeLeft <= 10) {
+                lblTimer.setForeground(java.awt.Color.RED);
+            }
+
+            // Check if the time has run out
+            if (timeLeft <= 0) {
+
+                // Stop the countdown
+                timer.stop();
+
+                // Display a message when time runs out
+                lblTimer.setText("Time's up!");
+
+                // Automatically click the submit button
+                jButton1.doClick();
+            }
+        });
+
+    // Start the countdown timer
+    timer.start();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -48,6 +91,7 @@ public class Scenario3 extends javax.swing.JFrame {
         jTextArea2 = new javax.swing.JTextArea();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
+        lblTimer = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -73,13 +117,17 @@ public class Scenario3 extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTextArea1);
 
         jTextArea2.setColumns(20);
+        jTextArea2.setLineWrap(true);
         jTextArea2.setRows(5);
         jTextArea2.setText("A deepfake video of a candidate saying things \nthey never said spread widely online during an \nelection before being identified as fake.");
+        jTextArea2.setWrapStyleWord(true);
         jScrollPane2.setViewportView(jTextArea2);
 
         jLabel4.setText("The Deepfake Politician");
 
         jLabel5.setText("Misinformation Case ");
+
+        lblTimer.setText("jLabel6");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -96,18 +144,21 @@ public class Scenario3 extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel3)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addGroup(layout.createSequentialGroup()
-                                    .addComponent(jRadioButton1)
-                                    .addGap(118, 118, 118)
-                                    .addComponent(jRadioButton2))
-                                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 298, Short.MAX_VALUE)
-                                .addGroup(layout.createSequentialGroup()
-                                    .addComponent(jLabel1)
-                                    .addGap(29, 29, 29)
-                                    .addComponent(jLabel4))
-                                .addComponent(jScrollPane1)))
-                        .addGap(0, 69, Short.MAX_VALUE))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jRadioButton1)
+                                        .addGap(118, 118, 118)
+                                        .addComponent(jRadioButton2))
+                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 298, Short.MAX_VALUE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel1)
+                                        .addGap(29, 29, 29)
+                                        .addComponent(jLabel4))
+                                    .addComponent(jScrollPane1))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblTimer)))
+                        .addGap(0, 94, Short.MAX_VALUE))))
             .addGroup(layout.createSequentialGroup()
                 .addGap(173, 173, 173)
                 .addComponent(jButton1)
@@ -119,7 +170,8 @@ public class Scenario3 extends javax.swing.JFrame {
                 .addGap(26, 26, 26)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel4))
+                    .addComponent(jLabel4)
+                    .addComponent(lblTimer))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
@@ -136,7 +188,7 @@ public class Scenario3 extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jButton1)
-                .addContainerGap(22, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         pack();
@@ -154,6 +206,8 @@ public class Scenario3 extends javax.swing.JFrame {
         mainMenu.cases[2].verdict.setReason(jTextArea1.getText());
         // Open the next scenario
         new Scenario4().setVisible(true);
+        // Close the current window
+        this.dispose();
         // Close the current window
         this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -205,5 +259,6 @@ public class Scenario3 extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextArea jTextArea2;
+    private javax.swing.JLabel lblTimer;
     // End of variables declaration//GEN-END:variables
 }
