@@ -29,26 +29,29 @@ public class Scenario2 extends javax.swing.JFrame {
         // Start the countdown
         startTimer();
     }
-    /**
-     * Starts the countdown for the scenario.
-     */
+   /**
+    * Starts the countdown for the scenario and
+    * automatically submits the answer when time runs out.
+    */
     private void startTimer() {
+        // Create a timer that runs every second
         timer = new Timer(1000, e -> {
+            // Decrease the remaining time by one second
             timeLeft--;
-
+            // Display the remaining time
             lblTimer.setText("Time Left: " + timeLeft + "s");
-
+            // Change the text color to red during the last 10 seconds
             if (timeLeft <= 10) {
                 lblTimer.setForeground(java.awt.Color.RED);
             }
-
+            // Stop the timer and submit the answer when time runs out
             if (timeLeft <= 0) {
                 timer.stop();
                 lblTimer.setText("Time's up!");
                 jButton1.doClick();
             }
         });
-
+        // Start the timer
         timer.start();
     }
     /**
@@ -186,12 +189,16 @@ public class Scenario2 extends javax.swing.JFrame {
             } else if (jRadioButton2.isSelected()) {
                 mainMenu.cases[1].verdict.setStudentVerdict("Unethical");
             }
+            
             // Save the reason entered by the student
             mainMenu.cases[1].verdict.setReason(jTextArea1.getText());
+            
             // Open the next scenario
             new Scenario3().setVisible(true);
+            
             // Close the current window
             this.dispose();
+            
             // Close the current window
             this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
