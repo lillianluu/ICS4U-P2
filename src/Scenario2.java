@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
+import javax.swing.Timer;
 /**
  *
  * @author huining.lu
@@ -10,7 +10,8 @@
 public class Scenario2 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Scenario2.class.getName());
-
+    private int timeLeft = 60;
+    private Timer timer;
     /**
      * Creates new form Scenario2
      */
@@ -24,8 +25,32 @@ public class Scenario2 extends javax.swing.JFrame {
 
         // Display the description of the case
         jTextArea2.setText(mainMenu.cases[0].getCaseDescription());
+        
+        // Start the countdown
+        startTimer();
     }
+    /**
+     * Starts the countdown for the scenario.
+     */
+    private void startTimer() {
+        timer = new Timer(1000, e -> {
+            timeLeft--;
 
+            lblTimer.setText("Time Left: " + timeLeft + "s");
+
+            if (timeLeft <= 10) {
+                lblTimer.setForeground(java.awt.Color.RED);
+            }
+
+            if (timeLeft <= 0) {
+                timer.stop();
+                lblTimer.setText("Time's up!");
+                jButton1.doClick();
+            }
+        });
+
+        timer.start();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -48,6 +73,7 @@ public class Scenario2 extends javax.swing.JFrame {
         jTextArea2 = new javax.swing.JTextArea();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
+        lblTimer = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -74,13 +100,17 @@ public class Scenario2 extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTextArea1);
 
         jTextArea2.setColumns(20);
+        jTextArea2.setLineWrap(true);
         jTextArea2.setRows(5);
         jTextArea2.setText("A tech company's AI screening tool ranked\nmale applicants higher than equally qualified\nfemale applicants.");
+        jTextArea2.setWrapStyleWord(true);
         jScrollPane2.setViewportView(jTextArea2);
 
         jLabel4.setText("The Biased Hiring Bot");
 
         jLabel5.setText("Algorithm Case");
+
+        lblTimer.setText("jLabel6");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -112,8 +142,11 @@ public class Scenario2 extends javax.swing.JFrame {
                         .addGap(54, 54, 54)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel5)
-                            .addComponent(jLabel4))))
-                .addContainerGap(63, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel4)
+                                .addGap(83, 83, 83)
+                                .addComponent(lblTimer)))))
+                .addContainerGap(150, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -121,7 +154,8 @@ public class Scenario2 extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel4))
+                    .addComponent(jLabel4)
+                    .addComponent(lblTimer))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
@@ -138,7 +172,7 @@ public class Scenario2 extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jButton1)
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         pack();
@@ -156,6 +190,8 @@ public class Scenario2 extends javax.swing.JFrame {
             mainMenu.cases[1].verdict.setReason(jTextArea1.getText());
             // Open the next scenario
             new Scenario3().setVisible(true);
+            // Close the current window
+            this.dispose();
             // Close the current window
             this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -203,5 +239,6 @@ public class Scenario2 extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextArea jTextArea2;
+    private javax.swing.JLabel lblTimer;
     // End of variables declaration//GEN-END:variables
 }
