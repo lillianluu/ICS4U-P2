@@ -16,6 +16,7 @@ public class Scenario6 extends javax.swing.JFrame {
      */
     public Scenario6() {
         initComponents();
+        startTimer();
         // Display the title of the case
         jLabel3.setText(mainMenu.cases[5].getCaseTitle());
         // Display the category of the case
@@ -23,6 +24,28 @@ public class Scenario6 extends javax.swing.JFrame {
         // Display the description of the case
         jTextArea1.setText(mainMenu.cases[5].getCaseDescription());
     }
+    private int timeLeft = 60;
+    private javax.swing.Timer timer;
+    // Start the countdown timer
+private void startTimer() {
+    timer = new javax.swing.Timer(1000, e -> {
+        // Decrease the remaining time by one second
+        timeLeft--;
+
+        // Update the timer label
+        timerLabel.setText("Time Left: " + timeLeft + "s");
+
+        // Check if time has run out
+        if (timeLeft <= 0) {
+            timer.stop();
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Time's up!"
+            );
+        }
+    });
+
+    timer.start();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -48,6 +71,7 @@ public class Scenario6 extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         jTextArea2 = new javax.swing.JTextArea();
         jLabel6 = new javax.swing.JLabel();
+        timerLabel = new javax.swing.JLabel();
 
         jTextField2.setText("jTextField3");
 
@@ -72,7 +96,9 @@ public class Scenario6 extends javax.swing.JFrame {
         jRadioButton2.setText("Unethical");
 
         jTextArea1.setColumns(20);
+        jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
+        jTextArea1.setText("The dermatologist-approved Fitzpatrick Skin Type classification system has a much higher error rate for women with darker skin tones than for men with lighter skin tones.");
         jScrollPane1.setViewportView(jTextArea1);
 
         jTextArea2.setColumns(20);
@@ -80,6 +106,8 @@ public class Scenario6 extends javax.swing.JFrame {
         jScrollPane2.setViewportView(jTextArea2);
 
         jLabel6.setText("Reason");
+
+        timerLabel.setText("time Left : 60s");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -89,32 +117,34 @@ public class Scenario6 extends javax.swing.JFrame {
                 .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel6)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel5)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(14, 14, 14)
+                        .addComponent(jRadioButton1)
+                        .addGap(187, 187, 187)
+                        .addComponent(jRadioButton2)
+                        .addContainerGap(109, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(14, 14, 14)
-                                .addComponent(jRadioButton1)
-                                .addGap(187, 187, 187)
-                                .addComponent(jRadioButton2))
+                            .addComponent(jLabel6)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel1)
                                     .addComponent(jLabel2))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel3)
-                                    .addComponent(jLabel4))))
-                        .addContainerGap(62, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))))
+                                    .addComponent(jLabel4)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel3)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(timerLabel))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel5)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
             .addGroup(layout.createSequentialGroup()
                 .addGap(144, 144, 144)
                 .addComponent(jButton1)
@@ -126,7 +156,8 @@ public class Scenario6 extends javax.swing.JFrame {
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(timerLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
@@ -156,18 +187,24 @@ public class Scenario6 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        // Save the student's selected verdict
-        if (jRadioButton1.isSelected()) {
-            mainMenu.cases[5].verdict.setStudentVerdict("Ethical");
-        } else if (jRadioButton2.isSelected()) {
-            mainMenu.cases[5].verdict.setStudentVerdict("Unethical");
-        }
-        // Save the student's reason
-        mainMenu.cases[5].verdict.setReason(jTextArea2.getText());
-        // Open the next scenario
-        new Scenario7().setVisible(true);
-        // Close the current window
+    // Stop the countdown timer
+    timer.stop();
+
+    // Save the student's selected verdict
+    if (jRadioButton1.isSelected()) {
+        mainMenu.cases[5].verdict.setStudentVerdict("Ethical");
+    } else if (jRadioButton2.isSelected()) {
+        mainMenu.cases[5].verdict.setStudentVerdict("Unethical");
+    }
+
+    // Save the student's reason
+    mainMenu.cases[5].verdict.setReason(jTextArea2.getText());
+
+    // Open the next scenario
+    new Scenario7().setVisible(true);
+
+    // Close the current window
+    this.dispose();
         this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -216,5 +253,6 @@ public class Scenario6 extends javax.swing.JFrame {
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextArea jTextArea2;
     private javax.swing.JTextField jTextField2;
+    private javax.swing.JLabel timerLabel;
     // End of variables declaration//GEN-END:variables
 }

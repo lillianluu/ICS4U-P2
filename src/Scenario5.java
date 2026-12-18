@@ -16,6 +16,8 @@ public class Scenario5 extends javax.swing.JFrame {
      */
     public Scenario5() {
         initComponents();
+        startTimer();
+        
         // Display the title of the case
         jLabel3.setText(mainMenu.cases[4].getCaseTitle());
         // Display the category of the case
@@ -23,6 +25,28 @@ public class Scenario5 extends javax.swing.JFrame {
         // Display the description of the case
         jTextArea1.setText(mainMenu.cases[4].getCaseDescription());
     }
+    private int timeLeft = 60;
+    private javax.swing.Timer timer;
+    // Start the countdown timer
+private void startTimer() {
+    timer = new javax.swing.Timer(1000, e -> {
+        // Decrease the remaining time by one second
+        timeLeft--;
+
+        // Update the timer label
+        timerLabel.setText("Time Left: " + timeLeft + "s");
+
+        // Check if time has run out
+        if (timeLeft <= 0) {
+            timer.stop();
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Time's up!"
+            );
+        }
+    });
+
+    timer.start();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -45,6 +69,7 @@ public class Scenario5 extends javax.swing.JFrame {
         jRadioButton3 = new javax.swing.JRadioButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
+        timerLabel = new javax.swing.JLabel();
 
         jRadioButton1.setText("jRadioButton1");
 
@@ -80,11 +105,15 @@ public class Scenario5 extends javax.swing.JFrame {
         getContentPane().add(jRadioButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 170, -1, -1));
 
         jTextArea1.setColumns(20);
+        jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
         jTextArea1.setText("The scam team uses AI to create fake audio recordings of people, then uses\nthem to defraud relatives by pretending there is a family emergency.");
         jScrollPane1.setViewportView(jTextArea1);
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 480, 90));
+
+        timerLabel.setText("time Left ： 60s");
+        getContentPane().add(timerLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -94,19 +123,24 @@ public class Scenario5 extends javax.swing.JFrame {
     }//GEN-LAST:event_jRadioButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        // Save the student's selected verdict
-        if (jRadioButton2.isSelected()) {
-            mainMenu.cases[4].verdict.setStudentVerdict("Ethical");
-        } else if (jRadioButton3.isSelected()) {
-            mainMenu.cases[4].verdict.setStudentVerdict("Unethical");
-        }
-        // Save the reason entered by the student
-        mainMenu.cases[4].verdict.setReason(jTextField1.getText());
-        // Open the next scenario
-        new Scenario6().setVisible(true);
-        // Close the current window
-        this.dispose();
+    // Stop the countdown timer
+    timer.stop();
+
+    // Save the student's selected verdict
+    if (jRadioButton2.isSelected()) {
+        mainMenu.cases[4].verdict.setStudentVerdict("Ethical");
+    } else if (jRadioButton3.isSelected()) {
+        mainMenu.cases[4].verdict.setStudentVerdict("Unethical");
+    }
+
+    // Save the reason entered by the student
+    mainMenu.cases[4].verdict.setReason(jTextField1.getText());
+
+    // Open the next scenario
+    new Scenario6().setVisible(true);
+
+    // Close the current window
+    this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
@@ -151,5 +185,6 @@ public class Scenario5 extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel timerLabel;
     // End of variables declaration//GEN-END:variables
 }
