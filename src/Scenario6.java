@@ -15,7 +15,10 @@ public class Scenario6 extends javax.swing.JFrame {
      * Creates new form Scenario6
      */
     public Scenario6() {
+        // Initialize the GUI components
         initComponents();
+
+        // Start the countdown timer
         startTimer();
         // Display the title of the case
         jLabel3.setText(mainMenu.cases[5].getCaseTitle());
@@ -24,7 +27,10 @@ public class Scenario6 extends javax.swing.JFrame {
         // Display the description of the case
         jTextArea1.setText(mainMenu.cases[5].getCaseDescription());
     }
+    // Set the countdown time to 60 seconds
     private int timeLeft = 60;
+
+    // Declare a timer to control the countdown
     private javax.swing.Timer timer;
     // Start the countdown timer
 private void startTimer() {
@@ -205,7 +211,6 @@ private void startTimer() {
 
     // Close the current window
     this.dispose();
-        this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jRadioButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton1ActionPerformed
