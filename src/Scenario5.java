@@ -15,7 +15,10 @@ public class Scenario5 extends javax.swing.JFrame {
      * Creates new form Scenario5
      */
     public Scenario5() {
+        // Initialize the GUI components
         initComponents();
+
+        // Start the countdown timer
         startTimer();
         
         // Display the title of the case
@@ -25,7 +28,10 @@ public class Scenario5 extends javax.swing.JFrame {
         // Display the description of the case
         jTextArea1.setText(mainMenu.cases[4].getCaseDescription());
     }
+    // Set the countdown time to 60 seconds
     private int timeLeft = 60;
+
+    // Declare a timer to control the countdown
     private javax.swing.Timer timer;
     // Start the countdown timer
 private void startTimer() {
