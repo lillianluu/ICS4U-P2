@@ -16,6 +16,7 @@ public class Scenario7 extends javax.swing.JFrame {
      */
     public Scenario7() {
         initComponents();
+        startTimer();
         // Display the title of the case
         jLabel3.setText(mainMenu.cases[6].getCaseTitle());
         // Display the category of the case
@@ -23,6 +24,28 @@ public class Scenario7 extends javax.swing.JFrame {
         // Display the description of the case
         jTextArea1.setText(mainMenu.cases[6].getCaseDescription());
     }
+    private int timeLeft = 60;
+    private javax.swing.Timer timer;
+    // Start the countdown timer
+private void startTimer() {
+    timer = new javax.swing.Timer(1000, e -> {
+        // Decrease the remaining time by one second
+        timeLeft--;
+
+        // Update the timer label
+        timerLabel.setText("Time Left: " + timeLeft + "s");
+
+        // Check if time has run out
+        if (timeLeft <= 0) {
+            timer.stop();
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Time's up!"
+            );
+        }
+    });
+
+    timer.start();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -47,6 +70,7 @@ public class Scenario7 extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         jTextArea2 = new javax.swing.JTextArea();
         jLabel5 = new javax.swing.JLabel();
+        timerLabel = new javax.swing.JLabel();
 
         jTextField1.setText("jTextField1");
 
@@ -71,8 +95,9 @@ public class Scenario7 extends javax.swing.JFrame {
         jRadioButton2.setText("Unethical");
 
         jTextArea1.setColumns(20);
+        jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
-        jTextArea1.setText("Spread out misinformation that created by AI text generator Description: \nAs younger people we're so used to using social media, things like \nInstagram and Snapchat and TikTok, and it's so easy to spread \nmisinformation on those apps");
+        jTextArea1.setText("Spread out misinformation that created by AI text generator Description: As younger people we're so used to using social media, things like Instagram and Snapchat and TikTok, and it's so easy to spread misinformation on those apps");
         jScrollPane1.setViewportView(jTextArea1);
 
         jTextArea2.setColumns(20);
@@ -80,6 +105,8 @@ public class Scenario7 extends javax.swing.JFrame {
         jScrollPane2.setViewportView(jTextArea2);
 
         jLabel5.setText("Reason");
+
+        timerLabel.setText("time Left : 60s");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -102,16 +129,20 @@ public class Scenario7 extends javax.swing.JFrame {
                                     .addComponent(jLabel2))
                                 .addGap(39, 39, 39)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel3)
-                                    .addComponent(jLabel4))
-                                .addGap(0, 40, Short.MAX_VALUE))))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel4)
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel3)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(timerLabel))))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(52, 52, 52)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel5)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 391, Short.MAX_VALUE)
                             .addComponent(jScrollPane2))))
-                .addContainerGap(53, Short.MAX_VALUE))
+                .addGap(17, 17, 17))
             .addGroup(layout.createSequentialGroup()
                 .addGap(204, 204, 204)
                 .addComponent(jButton1)
@@ -123,7 +154,8 @@ public class Scenario7 extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel3))
+                    .addComponent(jLabel3)
+                    .addComponent(timerLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
@@ -137,7 +169,7 @@ public class Scenario7 extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel5)
                 .addGap(10, 10, 10)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 117, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 127, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton1)
                 .addGap(23, 23, 23))
@@ -147,19 +179,24 @@ public class Scenario7 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        // Save the student's selected verdict
-        if (jRadioButton1.isSelected()) {
-            mainMenu.cases[6].verdict.setStudentVerdict("Ethical");
-        } else if (jRadioButton2.isSelected()) {
-            mainMenu.cases[6].verdict.setStudentVerdict("Unethical");
-        }
-        // Save the student's reason
-        mainMenu.cases[6].verdict.setReason(jTextArea2.getText());
-        // Open the next scenario
-        new Scenario8().setVisible(true);
-        // Close the current window
-        this.dispose();
+        // Stop the countdown timer
+timer.stop();
+
+// Save the student's selected verdict
+if (jRadioButton1.isSelected()) {
+    mainMenu.cases[6].verdict.setStudentVerdict("Ethical");
+} else if (jRadioButton2.isSelected()) {
+    mainMenu.cases[6].verdict.setStudentVerdict("Unethical");
+}
+
+// Save the student's reason
+mainMenu.cases[6].verdict.setReason(jTextArea2.getText());
+
+// Open the next scenario
+new Scenario8().setVisible(true);
+
+// Close the current window
+this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jRadioButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton1ActionPerformed
@@ -206,5 +243,6 @@ public class Scenario7 extends javax.swing.JFrame {
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextArea jTextArea2;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel timerLabel;
     // End of variables declaration//GEN-END:variables
 }
